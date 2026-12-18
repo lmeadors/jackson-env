@@ -49,7 +49,7 @@ public class EnvironmentSettingsConfigTest {
 
 		when(util.determineEnvironment(EnvironmentSettings.ENV_VAR)).thenReturn("PROD");
 		when(settingPostProcessor.process(any()))
-			.thenAnswer((Answer<Properties>) invocation -> invocation.getArgumentAt(0, Properties.class));
+			.thenAnswer((Answer<Properties>) invocation -> invocation.getArgument(0, Properties.class));
 
 		// run test
 		final EnvironmentSettings settings = config.environmentSettings(
