@@ -15,6 +15,8 @@ Small Java 21 library (built with JDK 25) (`com.elm-software:jackson-env`, publi
 - Dependency update check: `mvn versions:display-dependency-updates` (honors `update-rules.xml`)
 - Release: see "Release deployment Instructions" in README.md (gitty release → `mvn clean deploy` with GPG → close/release on Sonatype → `git push --all && git push --tags`). `snap-deploy.sh` deploys a snapshot. Don't run these unless asked.
 
+CI: `.github/workflows/build.yml` runs `mvn verify` on JDK 21 and 25 for PRs and pushes to `master` / `*/master`.
+
 No linter configured. Style per `.editorconfig`: tabs, LF, final newline.
 
 ## Architecture

@@ -1,0 +1,33 @@
+name: build
+
+on:
+  push:
+    branches:
+      - master
+      - '*/master'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 21 = minimum supported runtime (compile target), 25 = build jdk
+        java: [ '21', '25' ]
+    name: jdk ${{ matrix.java }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      # verify = compile, test, javadoc/source jars; signing is release-only
+      - name: build and test
+        run: mvn -B -ntp verify -Dgpg.skip -Duser.timezone=GMT
