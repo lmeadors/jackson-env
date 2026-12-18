@@ -15,7 +15,9 @@ Small Java 21 library (built with JDK 25) (`com.elm-software:jackson-env`, publi
 - Dependency update check: `mvn versions:display-dependency-updates` (honors `update-rules.xml`)
 - Release: see "Release deployment Instructions" in README.md (gitty release → `mvn clean deploy` with GPG → close/release on Sonatype → `git push --all && git push --tags`). `snap-deploy.sh` deploys a snapshot. Don't run these unless asked.
 
-CI: `.github/workflows/build.yml` runs `mvn verify` on JDK 21 and 25 for PRs and pushes to `master` / `*/master`.
+CI: `.github/workflows/build.yml` runs `mvn verify` on JDK 21 and 25 for PRs and pushes to `master` / `*/master`; jacoco report uploaded as an artifact from the JDK 25 job.
+
+Coverage gate: `jacoco:check` in `verify` requires 95% project-wide line and branch coverage (`coverage.minimum` property; override with `-Dcoverage.minimum=...`).
 
 No linter configured. Style per `.editorconfig`: tabs, LF, final newline.
 

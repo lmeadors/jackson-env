@@ -28,6 +28,15 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: maven
 
-      # verify = compile, test, javadoc/source jars; signing is release-only
+      # verify = compile, test, coverage check, javadoc/source jars; signing is release-only
       - name: build and test
         run: mvn -B -ntp verify -Dgpg.skip -Duser.timezone=GMT
+
+      # upload even when the coverage check fails, so the report shows what is missing
+      - name: upload coverage report
+        if: ${{ !cancelled() && matrix.java == '25' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: jacoco-report
+          path: target/site/jacoco/
+          if-no-files-found: ignore
